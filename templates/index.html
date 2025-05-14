@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Detection of Autism Spectrum Disorder</title>
+       <link href="http://127.0.0.1:5000/static/css/styles.css" rel="stylesheet" />
+       <script src="https://use.fontawesome.com/releases/v5.15.3/js/all.js" crossorigin="anonymous"></script>
+       
+       <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+       <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" type="text/css" />
+
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container">
+                <!-- <li class="nav-item"><a class="nav-link" href="#page-top">AUTISM</a></li> -->
+                <a class="navbar-brand h1" href="#page-top">Detection of Autism Spectrum Disorder</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars ms-1"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="#services">Prediction</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Masthead-->
+        <header class="masthead">
+            <div class="container">
+                <div class="masthead-subheading">                           ......................                                          </div>
+                <div class="masthead-heading text-uppercase">            .................                 </div>
+                <br>
+                <br>
+                <br>
+                <br>
+                <a class="btn btn-primary btn-xl text-uppercase" href="#services" style = "position:relative">Prediction</a>
+            </div>
+        </header>
+        <!-- Services-->
+        <section class="page-section" id="services">
+            <div class="container" >
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase">Prediction</h2>
+                </div>
+                <div class="row justify-content-center text-center">
+                    <div class="col-md-2"  id="pred"></div>
+                    
+                    <div class="col-md-3"  id="pred" >
+                        <!-- <span class="fa-stack fa-4x">
+                            <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                            <i class="fas fa-laptop fa-stack-1x fa-inverse"></i>
+                        </span> -->
+                        <img src="https://i.gifer.com/7J3H.gif" alt="">
+                        <h4 class="my-3">Autism Prediction</h4>
+                        <p class="text-muted">YOLO</p>
+                        <input type="button" value="Continue" data-value="#imageanalyse" onclick="toggleform(event)" class="btn btn-info">
+                    </div>
+                    <div class="col-md-2"  id="pred"></div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- prediction-->
+        
+
+        <section id="imageanalyse">
+            <div class="container-fluid" id="grad1">
+                <div class="row justify-content-center">
+                    <div class="col-10 col-sm-10 col-md-10 col-lg-10 text-center ">
+                        <div class="card">
+                            <h2><strong>UPLOAD IMAGE </strong></h2>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <form id="msform" action="/Image" method="post">
+                                        <!-- fieldsets -->
+                                        <fieldset>
+                                            <div class="form-card">
+                                                <input type="text" name="name" id="Name" placeholder="Enter name..." required>
+                                                <br>
+                                                <span id="error-name"></span>
+                                                <br>
+                                                <input type="email" name="email" placeholder="Enter mail..." required>
+                                                <br>
+                                                <input type="file" name="filename" class="form-control" id="" accept="image/*" onchange="loadFile(event)" required>
+                                            </div>
+                                            <p><img id="output" width="200"/></p>
+      <script>
+          var loadFile = function(event) {
+              var image = document.getElementById('output');
+              image.src=URL.createObjectURL(event.target.files[0]);
+          };
+      </script>
+                                            <input type="submit" class="action-button" value="Analyse"/>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mricnn">
+            <div class="container-fluid" id="grad1">
+                <div class="row justify-content-center">
+                    <div class="col-10 col-sm-10 col-md-10 col-lg-10 text-center ">
+                        <div class="card">
+                            <h2><strong>UPLOAD IMAGE </strong></h2>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <form id="msform" action="/mri_image" method="post">
+                                        <!-- fieldsets -->
+                                        <fieldset>
+                                            <div class="form-card">
+                                                <input type="text" name="name" id="Name" placeholder="Enter name..." required>
+                                                <br>
+                                                <span id="error-name"></span>
+                                                <br>
+                                                <input type="email" name="email" placeholder="Enter mail..." required>
+                                                <br>
+                                                <input type="file" name="filename" class="form-control" id="" accept="image/*" onchange="loadFile(event)" required>
+                                            </div>
+                                            <p><img id="output" width="200"/></p>
+      <script>
+          var loadFile = function(event) {
+              var image = document.getElementById('output');
+              image.src=URL.createObjectURL(event.target.files[0]);
+          };
+      </script>
+                                            <input type="submit" class="action-button" value="Analyse"/>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        {% if name %}
+        <section id="resultpage">
+            <div class="container-fluid" id="grad1">
+                <div class="row justify-content-center">
+                    <div class="col-10 col-sm-10 col-md-10 col-lg-10 text-center ">
+                        <div class="card">
+                            <h2><strong>RESULT</strong></h2>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div id="msform">
+                                        <!-- fieldsets -->
+                                        <fieldset>
+                                            <div class="form-card">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="py-2 h5"><b>NAME: {{name}}</b></div>
+                                                        <br>
+                                                        <div class="py-2 h5"><b>EMAIL: {{email}}</b></div>
+                                                        <br>
+                                                        <div class="py-2 h5"><b>Status: {{prediction}}</b></div>
+                                                        
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        {% if img %}
+                                                        <img src="{{img}}" width="240" height="240">
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Team-->
+        <section class="page-section bg-light" id="team">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase">Our Team</h2>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3" id="pred">
+                        <div class="team-member">
+                            <img class="mx-auto rounded-circle" src="http://127.0.0.1:5000/static/img/2.jpg" alt="..." />
+                            <h4>Aishwarya L</h4>
+                            <p class="text-muted">Ph no: 9353741301</p>
+            
+    
+                        </div>
+                    </div>
+                    <div class="col-lg-3" id="pred">
+                        <div class="team-member">
+                            <img class="mx-auto rounded-circle" src="http://127.0.0.1:5000/static/img/2.jpg" alt="..." />
+                            <h4>Bharathi G P</h4>
+                            <p class="text-muted">Ph no: 8353741302</p>
+                            
+                        </div>
+                    </div>
+                    <div class="col-lg-3" id="pred" >
+                        <div class="team-member">
+                            <img class="mx-auto rounded-circle" src="http://127.0.0.1:5000/static/img/2.jpg" alt="..." />
+                            <h4>Aditi Roy </h4>
+                            <p class="text-muted">Ph no: 9753741303</p>
+                            
+                        </div>
+                    </div>
+                    <div class="col-lg-3" id="pred">
+                        <div class="team-member">
+                            <img class="mx-auto rounded-circle" src="http://127.0.0.1:5000/static/img/2.jpg" alt="..." />
+                            <h4>Anindita Goswami</h4>
+                            <p class="text-muted">Ph no: 8933741304</p>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.0.3/css/font-awesome.css"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="http://127.0.0.1:5000/static/js/scripts.js"></script>
+    </body>
+</html>

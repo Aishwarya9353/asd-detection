@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="en">
     <head>
         <meta charset="utf-8" />
@@ -17,7 +17,6 @@
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
             <div class="container">
-                <!-- <li class="nav-item"><a class="nav-link" href="#page-top">AUTISM</a></li> -->
                 <a class="navbar-brand h1" href="#page-top">Detection of Autism Spectrum Disorder</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                     Menu
@@ -26,6 +25,7 @@
                 <div class="collapse navbar-collapse" id="navbarResponsive">
                     <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
                         <li class="nav-item"><a class="nav-link" href="#services">Prediction</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/graph">Performance</a></li>
                         <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
                     </ul>
                 </div>
@@ -35,12 +35,11 @@
         <header class="masthead">
             <div class="container">
                 <div class="masthead-subheading">                           ......................                                          </div>
-                <div class="masthead-heading text-uppercase">            .................                 </div>
+                <div class="masthead-heading text-uppercase">             .................                 </div>
                 <br>
                 <br>
                 <br>
-                <br>
-                <a class="btn btn-primary btn-xl text-uppercase" href="#services" style = "position:relative">Prediction</a>
+                <a class="btn btn-primary btn-xl text-uppercase" href="#services" style = "position:relative;down:20px">Prediction</a>
             </div>
         </header>
         <!-- Services-->
@@ -53,10 +52,6 @@
                     <div class="col-md-2"  id="pred"></div>
                     
                     <div class="col-md-3"  id="pred" >
-                        <!-- <span class="fa-stack fa-4x">
-                            <i class="fas fa-circle fa-stack-2x text-primary"></i>
-                            <i class="fas fa-laptop fa-stack-1x fa-inverse"></i>
-                        </span> -->
                         <img src="https://i.gifer.com/7J3H.gif" alt="">
                         <h4 class="my-3">Autism Prediction</h4>
                         <p class="text-muted">YOLO</p>
@@ -69,12 +64,10 @@
         </section>
 
         <!-- prediction-->
-        
-
         <section id="imageanalyse">
             <div class="container-fluid" id="grad1">
                 <div class="row justify-content-center">
-                    <div class="col-10 col-sm-10 col-md-10 col-lg-10 text-center ">
+                    <div class="col-10 col-sm-10 col-md-10 col-lg-10 text-center " >
                         <div class="card">
                             <h2><strong>UPLOAD IMAGE </strong></h2>
                             <div class="row">
@@ -112,7 +105,7 @@
         <section id="mricnn">
             <div class="container-fluid" id="grad1">
                 <div class="row justify-content-center">
-                    <div class="col-10 col-sm-10 col-md-10 col-lg-10 text-center ">
+                    <div class="col-10 col-sm-10 col-md-10 col-lg-10 text-center " >
                         <div class="card">
                             <h2><strong>UPLOAD IMAGE </strong></h2>
                             <div class="row">
@@ -147,7 +140,6 @@
             </div>
         </section>
         
-
         {% if name %}
         <section id="resultpage">
             <div class="container-fluid" id="grad1">
@@ -168,6 +160,8 @@
                                                         <div class="py-2 h5"><b>EMAIL: {{email}}</b></div>
                                                         <br>
                                                         <div class="py-2 h5"><b>Status: {{prediction}}</b></div>
+                                                        <br>
+                                                        <div class="py-2 h5"><b>Accuracy: {{conf}} %</b></div>
                                                         
                                                     </div>
                                                     <div class="col-md-6">
@@ -200,8 +194,6 @@
                             <img class="mx-auto rounded-circle" src="http://127.0.0.1:5000/static/img/2.jpg" alt="..." />
                             <h4>Aishwarya L</h4>
                             <p class="text-muted">Ph no: 9353741301</p>
-            
-    
                         </div>
                     </div>
                     <div class="col-lg-3" id="pred">
@@ -209,7 +201,6 @@
                             <img class="mx-auto rounded-circle" src="http://127.0.0.1:5000/static/img/2.jpg" alt="..." />
                             <h4>Bharathi G P</h4>
                             <p class="text-muted">Ph no: 8353741302</p>
-                            
                         </div>
                     </div>
                     <div class="col-lg-3" id="pred" >
@@ -217,7 +208,6 @@
                             <img class="mx-auto rounded-circle" src="http://127.0.0.1:5000/static/img/2.jpg" alt="..." />
                             <h4>Aditi Roy </h4>
                             <p class="text-muted">Ph no: 9753741303</p>
-                            
                         </div>
                     </div>
                     <div class="col-lg-3" id="pred">
@@ -225,7 +215,6 @@
                             <img class="mx-auto rounded-circle" src="http://127.0.0.1:5000/static/img/2.jpg" alt="..." />
                             <h4>Anindita Goswami</h4>
                             <p class="text-muted">Ph no: 8933741304</p>
-                            
                         </div>
                     </div>
                 </div>

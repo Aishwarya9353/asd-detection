@@ -1,0 +1,28 @@
+# Model weights (large files - use Git LFS or exclude)
+*.pt
+*.pth
+*.h5
+*.pkl
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads / temp
+uploads/
+*.tmp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/

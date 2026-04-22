@@ -32,15 +32,15 @@ def predict_single_image(path):
     return predicted_class, confidence 
 
 
-modelmri=load_model('monument_classifier.h5')
-with open('class_names.pkl', 'rb') as f:
-            class_names = pickle.load(f)
+
 from ultralytics import YOLO
 import cv2
 import torch
 
+
+
 # Load the trained YOLOv8 classification model
-model = YOLO('best.pt')  # Ensure best.pt is in the same directory or provide full path
+model = YOLO('new.pt')  # Ensure best.pt is in the same directory or provide full path
 
 
 
@@ -52,6 +52,10 @@ app = Flask(__name__)
 def index():
     return render_template('index.html')
 
+@app.route('/graph')
+def graph():
+    return render_template('graph.html')
+
 
 
 @app.route('/Image', methods=['GET', 'POST'])
@@ -61,64 +65,31 @@ def Image():
         filename = request.form['filename']
         email = request.form['email']
         path = 'static/test/'+filename
-        results = model.predict(source=path, conf=0.25)
-
-        # Extract predicted class and confidence
-        if results and results[0].probs is not None:
-            probs = results[0].probs.data  # Access the Tensor inside the Probs object
-            class_index = torch.argmax(probs).item()
-            confidence = probs[class_index].item()
-            cls=["Autism","Normal"]
-            label = f"Class: {cls[class_index]}, Confidence: {confidence:.2f}"
-
-            print(cls[class_index])
-            prediction=cls[class_index]
-
-        return render_template('index.html', name=name, email=email, prediction=prediction,conf=f"{confidence*100:.2f}", img='http://127.0.0.1:5000/'+path)
-    return render_template('index.html')
-
-@app.route('/mri_image', methods=['GET', 'POST'])
-def mri_image():
-    if request.method == 'POST':
-        name = request.form['name']
-        filename = request.form['filename']
-        email = request.form['email']
-        dirPath = "static/images"
-        fileList = os.listdir(dirPath)
-        for fileName in fileList:
-            os.remove(dirPath + "/" + fileName)
-        fileName=request.form['filename']
-        dst = "static/images"
-        
-        
-
-        shutil.copy("static/test/"+fileName, dst)
-        image = cv2.imread("static/test/"+fileName)
-
-        # model=load_model('monument_classifier.h5')
-        path='static/images/'+fileName
-
-
-
-        dec=""
-        dec1=""
-        
-
-        predicted_class, confidence = predict_single_image(path)
-        #predicted_class, confidence = predict_single_image(path, model, class_names)
-        print(predicted_class, confidence)
-        if predicted_class == 'AUTISTIC':
-            str_label = "AUTISTIC"
-
-           
-        elif predicted_class == 'NORMAL':
-            str_label = "NORMAL"
-
+        results = model.predict(source=path, conf=0.35)
+        if results[0].probs is not None:  # For classification tasks
+            top1_idx = results[0].probs.top1
+            top1_conf = results[0].probs.top1conf.item()
+            class_names = results[0].names
+            predicted_class = class_names[top1_idx]
             
-        accuracy = f"The predicted image is {str_label} with a confidence of {confidence:.2%}"
+            print(f"Predicted class: {predicted_class}")
+            print(f"Confidence: {top1_conf:.2f}")
+            if predicted_class== "AUTISTIC":
+                out="Autistic"
+            elif predicted_class== "NO_MRI":
+                out="No MRI detected"
+            elif predicted_class== "NO_SCAN":
+                out="Not an MRI Scan"
+            elif predicted_class== "NORMAL":
+                out="Normal"
 
-        return render_template('index.html', name=name, email=email, prediction=str_label,conf=f"{confidence*100:.2f}" ,img='http://127.0.0.1:5000/'+path)
+            label = f"Class: {out}, Confidence: {top1_conf:.2f}"
+        
+
+        return render_template('index.html', name=name, email=email, prediction=out,conf=f"{top1_conf*100:.2f}", img='http://127.0.0.1:5000/'+path)
     return render_template('index.html')
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)
